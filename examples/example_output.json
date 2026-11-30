@@ -9,7 +9,9 @@
       "/app/output/schematic.pdf",
       "/app/output/schematic.png"
     ],
-    "source_map": "element_manifest.json：每个实体/关系一条 source_anchor，指回材料页码/段落"
+    "source_map": "element_manifest.json：每个实体/关系一条 source_anchor，指回材料页码/段落",
+    "build_report": "build_report.json（构建器产物清单：ok/元素数/图层数/missing_source_anchor）",
+    "spec": "spec.json（填入真实材料内容后交给构建器）"
   },
   "evidence_map": {
     "el-P53": {
