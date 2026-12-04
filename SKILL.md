@@ -17,6 +17,13 @@ license: MIT
 3. 硬检查：抑制≠激活、上下游方向、包含≠并列、图例颜色/标记与分类逐项一致；图中每个实体/数值/单位都能指回材料；导出检查只写实测的分辨率/字体/线宽/色彩空间。
 4. `result.json` 的 `evidence_map` 逐条指向账本与产物图层，`status` 如实；本节优先于泛泛美化。
 
+### v21 交付闸（§0 之后、交付前执行）
+
+1. `result.json` 取 `output_contract` 与本节字段并集，新增 `workorder_checks`：键为本工作单每条硬检查，值为 `{"passed": true|false, "evidence": "<产物文件/图层/页码/表行>"}`；任一 false 同时写入 `uncertainties`，禁止空对象或全 true 无证据。
+2. 主产物与 `evidence_map` 一一对应：每个关键图元/面板/页在映射表中恰好一条。实体/关系账本条目数 = `schematic.svg` 中带 `source_anchor` 的可编辑图元数；缺锚点必须为 0。 PPTX 类另写 `preserved_elements`（起始 deck 的母版/版式/占位符/页脚逐项列出；无起始 deck 写 `not_provided`）。
+3. 先落盘 `result.json` + 主产物，再补检查；预算不足保留诚实 `partial`，不得因补检查把已有文件覆盖成空文件。
+4. 导出件只写实测参数；未实测项标 `not_measured`，不得照抄示例值。
+
 ## 1. 执行契约（Harbor Harness，最高优先级）
 平台把本 Skill 装到 `/skills/weekly-skill`，用官方 DeepSeek Harness 在 3 个固定案例真实执行，预算仅 **64 请求 / 900 秒 / 每次 16384 tokens**。把预算花在真实内容与产物上，不要写长篇自述。
 
