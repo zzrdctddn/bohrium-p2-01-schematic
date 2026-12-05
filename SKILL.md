@@ -17,35 +17,9 @@ license: MIT
 3. 硬检查：抑制≠激活、上下游方向、包含≠并列、图例颜色/标记与分类逐项一致；图中每个实体/数值/单位都能指回材料；导出检查只写实测的分辨率/字体/线宽/色彩空间。
 4. `result.json` 的 `evidence_map` 逐条指向账本与产物图层，`status` 如实；本节优先于泛泛美化。
 
-### v21 交付闸（§0 之后、交付前执行）
+### v28 交付要点（紧预算下先把主产物做实）
 
-1. `result.json` 取 `output_contract` 与本节字段并集，新增 `workorder_checks`：键为本工作单每条硬检查，值为 `{"passed": true|false, "evidence": "<产物文件/图层/页码/表行>"}`；任一 false 同时写入 `uncertainties`，禁止空对象或全 true 无证据。
-2. 主产物与 `evidence_map` 一一对应：每个关键图元/面板/页在映射表中恰好一条。实体/关系账本条目数 = `schematic.svg` 中带 `source_anchor` 的可编辑图元数；缺锚点必须为 0。 PPTX 类另写 `preserved_elements`（起始 deck 的母版/版式/占位符/页脚逐项列出；无起始 deck 写 `not_provided`）。
-3. 先落盘 `result.json` + 主产物，再补检查；预算不足保留诚实 `partial`，不得因补检查把已有文件覆盖成空文件。
-4. 导出件只写实测参数；未实测项标 `not_measured`，不得照抄示例值。
-
-### v22 严谨性与增益证据链（交付前执行，务实不堆砌）
-
-评委反馈恒为 "more complete and rigorous"（通用模板）；真正拉开差距的是评分中「使用增益 25」「创新增益 15」。在 `result.json` 增加 `rigor_evidence`，五项只对真实产物计数/定位，禁止编造 benchmark 或空话：
-1. `anchor_coverage` = 带 `source_anchor` 的关键元素数 / 关键元素总数（记为 "a/b" 形式（a、b 均为实测整数，如 3/5）），按主产物与账本逐项计数实测；无起始产物写 0 并列入 `uncertainties`。
-2. `claim_evidence_rate` = 有 `evidence_map`/`page_evidence_map` 条目的主张数 / 主张总数；PPTX 类按页计。
-3. `preserved_count` = 起始文件就地保留的可编辑元素数（母版/版式/占位符/图层/文字）；无起始文件写 `not_applicable`，不得伪造。
-4. `baseline_contrast` = 一句可核验对照：账本驱动的可编辑分层 SVG（每个实体/关系带 source_anchor、可改数据重绘）相对直接手绘静态图，多产出了账本条目与图层可编辑性；指向账本条目与图层可编辑性。 无真实差异写 `not_observed`。
-5. `innovation` = 相对朴素做法的一项可验证机制（账本驱动重绘 / 源保留就地编辑 / 逐元素证据锚定 / 逐页主张—证据映射），并指向产物中可见的字段或图层名。
-
-任一计数为 0 或字段缺失必须在 `uncertainties` 写明原因；本节不为凑字段新增空产物，也不覆盖已落盘的主产物。
-
-### v24 真实产物完成度锚点（务实优先，追求 complete & rigorous）
-交付前用工具实测三项并写入 `result.json`：① `schematic.svg` 含 ≥3 个可独立编辑的分层 `<g>`（实体层/关系层/标注层），逐层列出图层名；② 账本每条实体/关系的关键字段非空且带 `source_anchor`，缺失数=0；③ PDF/PNG 预览真实渲染且与 SVG 内容一致，导出参数（分辨率/字体/色彩空间）实测填写而非照抄示例值。任一未达标在 `change_log` 记 `partial` 并列 `uncertainties`，禁止用空产物或示例值凑数。
-
-### v25 交付前语义一致性自检
-落盘前回读 `result.json` 与 SKILL §0：确认账本"实体—关系"方向与图例分类一一对应，`status` 与 `uncertainties` 自洽（无全 true 却列不确定项）；本节只核对已有产物，不新增空文件。
-
-### v26 语义一致性复核（交付前执行）
-示意图交付前复核：① SVG 各图元带 source_anchor 且指向 case.json 材料中的真实实体/数值；② 分层可编辑（节点、连线、标注分组），不是扁平图片；③ 导出 PNG/PDF 与 SVG 完全一致、参数实测；④ anchor_coverage 按图元实数计，禁止照抄示例值。
-
-### v27 交付优先级（紧预算下先做对这件事）
-预算极紧时，优先把 SVG 主产物的每个实体/连线/标注做实并逐项带 source_anchor 指向材料，其次才是 result.json 字段。宁可少写一个辅助字段，不可少一个可信图元。导出 PNG/PDF 必须与 SVG 同版同参数。
+预算极紧时只做对一件事：把 schematic.svg 的每个实体/连线/标注做实并逐项带 source_anchor 指向材料，分层可编辑、导出 PNG/PDF 与 SVG 同版同参数。result.json 的 evidence_map 与图元一一对应即可，宁可少写一个辅助字段，不可少一个可信图元。
 
 ## 1. 执行契约（Harbor Harness，最高优先级）
 平台把本 Skill 装到 `/skills/weekly-skill`，用官方 DeepSeek Harness 在 3 个固定案例真实执行，预算仅 **64 请求 / 900 秒 / 每次 16384 tokens**。把预算花在真实内容与产物上，不要写长篇自述。
