@@ -44,6 +44,9 @@ license: MIT
 ### v26 语义一致性复核（交付前执行）
 示意图交付前复核：① SVG 各图元带 source_anchor 且指向 case.json 材料中的真实实体/数值；② 分层可编辑（节点、连线、标注分组），不是扁平图片；③ 导出 PNG/PDF 与 SVG 完全一致、参数实测；④ anchor_coverage 按图元实数计，禁止照抄示例值。
 
+### v27 交付优先级（紧预算下先做对这件事）
+预算极紧时，优先把 SVG 主产物的每个实体/连线/标注做实并逐项带 source_anchor 指向材料，其次才是 result.json 字段。宁可少写一个辅助字段，不可少一个可信图元。导出 PNG/PDF 必须与 SVG 同版同参数。
+
 ## 1. 执行契约（Harbor Harness，最高优先级）
 平台把本 Skill 装到 `/skills/weekly-skill`，用官方 DeepSeek Harness 在 3 个固定案例真实执行，预算仅 **64 请求 / 900 秒 / 每次 16384 tokens**。把预算花在真实内容与产物上，不要写长篇自述。
 
