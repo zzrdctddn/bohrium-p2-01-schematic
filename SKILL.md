@@ -35,6 +35,9 @@ license: MIT
 
 任一计数为 0 或字段缺失必须在 `uncertainties` 写明原因；本节不为凑字段新增空产物，也不覆盖已落盘的主产物。
 
+### v24 真实产物完成度锚点（务实优先，追求 complete & rigorous）
+交付前用工具实测三项并写入 `result.json`：① `schematic.svg` 含 ≥3 个可独立编辑的分层 `<g>`（实体层/关系层/标注层），逐层列出图层名；② 账本每条实体/关系的关键字段非空且带 `source_anchor`，缺失数=0；③ PDF/PNG 预览真实渲染且与 SVG 内容一致，导出参数（分辨率/字体/色彩空间）实测填写而非照抄示例值。任一未达标在 `change_log` 记 `partial` 并列 `uncertainties`，禁止用空产物或示例值凑数。
+
 ## 1. 执行契约（Harbor Harness，最高优先级）
 平台把本 Skill 装到 `/skills/weekly-skill`，用官方 DeepSeek Harness 在 3 个固定案例真实执行，预算仅 **64 请求 / 900 秒 / 每次 16384 tokens**。把预算花在真实内容与产物上，不要写长篇自述。
 
